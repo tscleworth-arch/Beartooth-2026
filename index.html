@@ -26,6 +26,7 @@
       color: var(--stone);
       font-size: 16px;
       line-height: 1.7;
+      overflow-x: hidden;
     }
 
     /* ── HERO ── */
@@ -101,7 +102,7 @@
     .container {
       max-width: 860px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 16px;
     }
 
     /* ── COST BANNER ── */
@@ -186,8 +187,10 @@
       background: white;
       border: 1px solid var(--light-sage);
       border-radius: 8px;
-      padding: 28px 32px;
+      padding: 22px 24px;
       margin-bottom: 20px;
+      overflow: hidden;
+      word-break: break-word;
     }
 
     .card-row {
@@ -326,7 +329,7 @@
       max-width: 60px;
     }
 
-    .day-content { padding: 22px 28px; background: white; }
+    .day-content { padding: 20px; background: white; overflow: hidden; word-break: break-word; }
 
     .day-content h3 { font-size: 1.15rem; margin-bottom: 8px; }
 
@@ -436,7 +439,26 @@
     footer a { color: var(--light-sage); border-bottom-color: rgba(212,221,201,0.3); }
 
     @media (max-width: 640px) {
-      .day-card { grid-template-columns: 64px 1fr; }
+      /* Day cards: stack sidebar on top, content below */
+      .day-card {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      .day-num {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 14px;
+        padding: 14px 18px;
+        text-align: left;
+      }
+      .day-num .dn-label { display: none; }
+      .day-num .dn-num { font-size: 1.6rem; margin: 0; }
+      .day-num .dn-title {
+        font-size: 10px;
+        max-width: none;
+        letter-spacing: 0.12em;
+        align-self: center;
+      }
       .day-content { padding: 16px 18px; }
       .cost-total { border-left: none; border-top: 1px solid rgba(200,147,58,0.4); padding-left: 0; padding-top: 24px; }
     }
