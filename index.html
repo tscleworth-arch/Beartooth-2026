@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beartooth Highway — Complete Trip Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pine: #1a2e1f;
+      --stone: #3d3328;
+      --sage: #6b7c5e;
+      --cream: #f5f0e8;
+      --warm-white: #faf7f2;
+      --gold: #c8933a;
+      --rust: #9e4f2a;
+      --sky: #7ba3b8;
+      --light-sage: #d4ddc9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--warm-white);
+      color: var(--stone);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: var(--pine);
+      color: var(--cream);
+      padding: 72px 32px 60px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 60%, rgba(107,124,94,0.25) 0%, transparent 70%),
+                  radial-gradient(ellipse at 80% 20%, rgba(200,147,58,0.12) 0%, transparent 60%);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto 16px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--light-sage);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(245,240,232,0.75);
+      max-width: 480px;
+      margin: 0 auto 36px;
+      position: relative;
+    }
+
+    .hero-pills {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(200,147,58,0.35);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--light-sage);
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── COST BANNER ── */
+    .cost-banner {
+      background: var(--pine);
+      color: var(--cream);
+      padding: 36px 24px;
+    }
+
+    .cost-banner .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .cost-item .amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      display: block;
+    }
+
+    .cost-item .label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.6);
+      margin-top: 4px;
+    }
+
+    .cost-total {
+      border-left: 1px solid rgba(200,147,58,0.4);
+      padding-left: 24px;
+    }
+
+    .cost-total .amount { color: #e8b86d; font-size: 2.4rem; }
+
+    /* ── SECTION ── */
+    section { padding: 56px 0; }
+    section + section { border-top: 1px solid var(--light-sage); }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+      color: var(--pine);
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--stone);
+      margin-bottom: 10px;
+    }
+
+    p { margin-bottom: 14px; color: #4a3e30; }
+
+    a {
+      color: var(--rust);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(158,79,42,0.3);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    a:hover {
+      color: var(--pine);
+      border-color: var(--pine);
+    }
+
+    /* ── FLIGHT / LOGISTICS CARD ── */
+    .card {
+      background: white;
+      border: 1px solid var(--light-sage);
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+
+    .card-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--light-sage);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .card-body .meta {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+
+    /* ── LODGING COMPARISON ── */
+    .lodge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .lodge-grid { grid-template-columns: 1fr; }
+    }
+
+    .lodge-card {
+      border: 1px solid var(--light-sage);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .lodge-card.recommended {
+      border-color: var(--gold);
+    }
+
+    .lodge-header {
+      background: var(--pine);
+      color: var(--cream);
+      padding: 16px 20px;
+    }
+
+    .lodge-header.alt { background: var(--stone); }
+
+    .recommended .lodge-header {
+      background: var(--gold);
+      color: var(--pine);
+    }
+
+    .lodge-badge {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+
+    .lodge-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+    }
+
+    .lodge-body { padding: 20px; }
+
+    .lodge-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--rust);
+      margin-bottom: 10px;
+    }
+
+    .lodge-desc { font-size: 0.9rem; color: #5a4e3f; line-height: 1.6; margin-bottom: 14px; }
+
+    /* ── DAY CARDS ── */
+    .day-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .day-card {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0;
+      border: 1px solid var(--light-sage);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .day-num {
+      background: var(--pine);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 10px;
+      text-align: center;
+    }
+
+    .day-num .dn-label {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.6);
+    }
+
+    .day-num .dn-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+
+    .day-num .dn-title {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--light-sage);
+      max-width: 60px;
+    }
+
+    .day-content { padding: 22px 28px; background: white; }
+
+    .day-content h3 { font-size: 1.15rem; margin-bottom: 8px; }
+
+    .activity-list {
+      list-style: none;
+      margin: 12px 0;
+    }
+
+    .activity-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid #f0ebe0;
+      font-size: 0.92rem;
+      color: #4a3e30;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .activity-list li:last-child { border-bottom: none; }
+
+    .activity-list li::before {
+      content: '→';
+      color: var(--sage);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ── TRAIL TABLE ── */
+    .trail-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.88rem; }
+    .trail-table th {
+      background: var(--pine);
+      color: var(--cream);
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 400;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .trail-table td { padding: 10px 14px; border-bottom: 1px solid var(--light-sage); }
+    .trail-table tr:last-child td { border-bottom: none; }
+    .trail-table tr:nth-child(even) td { background: #faf7f0; }
+    .diff-hard { color: var(--rust); font-weight: 600; }
+    .diff-mod { color: var(--sage); font-weight: 600; }
+    .diff-easy { color: #4a7c59; font-weight: 600; }
+
+    /* ── RESTAURANT ── */
+    .resto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .resto-card {
+      border: 1px solid var(--light-sage);
+      border-radius: 6px;
+      padding: 18px 20px;
+      background: white;
+    }
+
+    .resto-card .cat {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+
+    .resto-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .resto-card p { font-size: 0.85rem; margin: 0; }
+
+    /* ── COST TABLE ── */
+    .cost-table { width: 100%; border-collapse: collapse; }
+    .cost-table td { padding: 12px 0; border-bottom: 1px solid var(--light-sage); font-size: 0.95rem; }
+    .cost-table tr:last-child td { border-bottom: none; font-weight: 600; }
+    .cost-table td:last-child { text-align: right; }
+    .cost-table .total-row td { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--pine); padding-top: 18px; }
+    .cost-table .total-row td:last-child { color: var(--rust); }
+
+    /* ── TIPS ── */
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .tips-list li {
+      background: white;
+      border-left: 3px solid var(--gold);
+      padding: 14px 18px;
+      font-size: 0.93rem;
+      border-radius: 0 4px 4px 0;
+    }
+    .tips-list li strong { color: var(--pine); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--pine);
+      color: rgba(245,240,232,0.6);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    footer a { color: var(--light-sage); border-bottom-color: rgba(212,221,201,0.3); }
+
+    @media (max-width: 640px) {
+      .day-card { grid-template-columns: 64px 1fr; }
+      .day-content { padding: 16px 18px; }
+      .cost-total { border-left: none; border-top: 1px solid rgba(200,147,58,0.4); padding-left: 0; padding-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <p class="hero-eyebrow">Summer 2026 · Complete Trip Guide</p>
+  <h1>Beartooth Highway &<br><em>Red Lodge, Montana</em></h1>
+  <p class="hero-sub">5 days. Zero permits. One of the most spectacular drives in America. Your full build — flights, lodging, hikes, restaurants, and every link you need.</p>
+  <div class="hero-pills">
+    <span class="pill">AUS → BIL → Red Lodge</span>
+    <span class="pill">No Permits Required</span>
+    <span class="pill">June–September Window</span>
+    <span class="pill">Bear Country — Pack Spray</span>
+  </div>
+</div>
+
+<!-- ══ COST BANNER ══ -->
+<div class="cost-banner">
+  <div class="container">
+    <div class="cost-item">
+      <span class="amount">~$430</span>
+      <div class="label">Flights RT</div>
+    </div>
+    <div class="cost-item">
+      <span class="amount">~$300</span>
+      <div class="label">Car Rental</div>
+    </div>
+    <div class="cost-item">
+      <span class="amount">~$640</span>
+      <div class="label">Lodging (4 nights)</div>
+    </div>
+    <div class="cost-item">
+      <span class="amount">~$375</span>
+      <div class="label">Food + Gas + Misc</div>
+    </div>
+    <div class="cost-item cost-total">
+      <span class="amount">~$1,745</span>
+      <div class="label">Estimated Total</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ══ FLIGHTS ══ -->
+  <section>
+    <p class="section-label">Step 01</p>
+    <h2>Flights</h2>
+    <p>No direct Austin → Red Lodge flight exists, but the connection is clean: fly AUS to Billings Logan International (BIL), then drive 65 miles south (~1 hr) to Red Lodge.</p>
+
+    <div class="card">
+      <div class="card-row">
+        <div class="card-icon">✈️</div>
+        <div class="card-body">
+          <div class="meta">Route</div>
+          <h3 style="margin:0 0 6px;">AUS → BIL (Billings Logan International)</h3>
+          <p style="margin:0; font-size:0.9rem;">One stop through Denver (DEN) or Salt Lake City (SLC). Delta, Alaska, and United all serve this route. No direct flight exists, but the connection is reliable and the layover cities are easy.</p>
+        </div>
+      </div>
+      <div class="card-row">
+        <div class="card-icon">💵</div>
+        <div class="card-body">
+          <div class="meta">Summer 2026 Price Range</div>
+          <h3 style="margin:0 0 6px;">$350–$500 round trip</h3>
+          <p style="margin:0; font-size:0.9rem;">Book 6–8 weeks out for best availability. July is peak; early June or late August are cheaper windows. Delta has been consistently the lowest-cost option on this route.</p>
+        </div>
+      </div>
+
+      <p style="font-size:0.88rem; color:#7a6e60; margin-bottom: 12px;">Search and compare fares:</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="https://www.kayak.com/flights/AUS/BIL" target="_blank" rel="noopener">KAYAK →</a>
+        <a href="https://www.google.com/travel/flights/search?tfs=CBwQAhooagcIARIDQVVTEgoyMDI2LTA3LTEwcgsIARIHY29kZTpCSUwQAhooagcIARIDQklMEgoyMDI2LTA3LTE3cgsIARIHY29kZTpBVVMYAiABKAE" target="_blank" rel="noopener">Google Flights →</a>
+        <a href="https://www.expedia.com/lp/flights/aus/bil/austin-to-billings" target="_blank" rel="noopener">Expedia →</a>
+        <a href="https://www.southwest.com/" target="_blank" rel="noopener">Southwest →</a>
+        <a href="https://www.delta.com/" target="_blank" rel="noopener">Delta →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-row">
+        <div class="card-icon">🚗</div>
+        <div class="card-body">
+          <div class="meta">Car Rental at BIL</div>
+          <h3 style="margin:0 0 6px;">Pick up at Billings Airport — drive straight to Red Lodge</h3>
+          <p style="margin:0; font-size:0.9rem;">Alamo, Enterprise, Budget, Hertz, Avis, and Dollar all have counters at BIL. Summer rates average $90–$110/day; book 6+ weeks out to hit the $65–$80 range. A standard sedan handles the highway just fine — no SUV needed unless you want to do rough dirt roads to the Glacier Lake trailhead.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="https://www.kayak.com/Billings-Logan-Intl-Airport-Car-Rentals.BIL.cap.ksp" target="_blank" rel="noopener">KAYAK Car Rentals →</a>
+        <a href="https://www.enterprise.com/en/car-rental-locations/us/mt/billings-logan-international-airport-6301.html" target="_blank" rel="noopener">Enterprise BIL →</a>
+        <a href="https://www.cheapflights.com/car-rentals/billings-logan-intl/" target="_blank" rel="noopener">Cheapflights Comparison →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ LODGING ══ -->
+  <section>
+    <p class="section-label">Step 02</p>
+    <h2>Where to Stay</h2>
+    <p>Red Lodge is a small, walkable mountain town. Two standout options — one in the heart of downtown, one 5 miles south in the mountains at the base of Beartooth Pass. Both are permit-free, no lottery, book direct.</p>
+
+    <div class="lodge-grid">
+
+      <div class="lodge-card recommended">
+        <div class="lodge-header">
+          <div class="lodge-badge">⭐ Top Pick</div>
+          <div class="lodge-name">Rock Creek Resort</div>
+        </div>
+        <div class="lodge-body">
+          <div class="lodge-price">~$160–200 / night</div>
+          <p class="lodge-desc">40 acres of creekside Montana wilderness, 5 miles south of town at the base of Beartooth Pass. Newly renovated with modern rooms, two saunas, indoor pool, the Wild Rose restaurant on-site, and balconies overlooking Rock Creek. Mount Maurice trailhead right on the property. The vibe is rugged-refined — creek sounds at night, fire pits, fly fishing in the morning.</p>
+          <a href="https://www.rockcreekresort.com/" target="_blank" rel="noopener">Book direct at RockCreekResort.com →</a><br><br>
+          <a href="https://www.tripadvisor.com/Hotel_Review-g45325-d147107-Reviews-Rock_Creek_Resort-Red_Lodge_Montana.html" target="_blank" rel="noopener">Read reviews on TripAdvisor →</a>
+        </div>
+      </div>
+
+      <div class="lodge-card">
+        <div class="lodge-header alt">
+          <div class="lodge-badge">Historic Downtown</div>
+          <div class="lodge-name">The Pollard Hotel</div>
+        </div>
+        <div class="lodge-body">
+          <div class="lodge-price">~$160–230 / night</div>
+          <p class="lodge-desc">An 1893 landmark in the center of Red Lodge, fully restored with king beds, sauna, fitness center, and Marli's restaurant serving breakfast and dinner. Steps from every shop and bar in town. Buffalo Bill Cody and Calamity Jane both stayed here. Literally the most central location possible — walk everywhere.</p>
+          <a href="https://www.thepollardhotel.com/" target="_blank" rel="noopener">Book at ThePollardHotel.com →</a><br><br>
+          <a href="https://www.tripadvisor.com/Hotel_Review-g45325-d91364-Reviews-The_Pollard_Hotel-Red_Lodge_Montana.html" target="_blank" rel="noopener">Read reviews on TripAdvisor →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="margin-top:20px; font-size:0.88rem; color:#7a6e60;">Browse all Red Lodge lodging options: <a href="https://www.redlodge.com/montana-lodging.asp" target="_blank" rel="noopener">RedLodge.com official lodging directory →</a> &nbsp;|&nbsp; <a href="https://www.tripadvisor.com/Hotels-g45325-Red_Lodge_Montana-Hotels.html" target="_blank" rel="noopener">TripAdvisor Red Lodge hotels →</a></p>
+  </section>
+
+  <!-- ══ ITINERARY ══ -->
+  <section>
+    <p class="section-label">Step 03</p>
+    <h2>Day-by-Day Itinerary</h2>
+    <p>Built around early starts (thunderstorms roll in most afternoons above treeline) and maximizing the two things Red Lodge does better than anywhere else: hiking and eating. Bear spray is not optional up here.</p>
+
+    <div class="day-grid">
+
+      <div class="day-card">
+        <div class="day-num">
+          <span class="dn-label">Day</span>
+          <span class="dn-num">1</span>
+          <span class="dn-title">Arrive</span>
+        </div>
+        <div class="day-content">
+          <h3>Fly In, Settle In, Eat Well</h3>
+          <ul class="activity-list">
+            <li>Fly AUS → BIL (with layover); collect car at Billings airport</li>
+            <li>Drive 65 miles south on US-212 — you'll see the Beartooths start rising on the horizon</li>
+            <li>Check in at Rock Creek Resort or The Pollard Hotel</li>
+            <li>Walk downtown Red Lodge — compact and charming, all on Broadway Avenue</li>
+            <li>Dinner at <strong>Carbon County Steakhouse</strong> (locally sourced Montana beef, best steak in town) or <strong>Piccola Cucina at Ox Pasture</strong> (Sicilian — outstanding)</li>
+            <li>Early bedtime — you're hiking at dawn tomorrow</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-num">
+          <span class="dn-label">Day</span>
+          <span class="dn-num">2</span>
+          <span class="dn-title">Beartooth Drive</span>
+        </div>
+        <div class="day-content">
+          <h3>The Beartooth Highway — America's Most Beautiful Drive</h3>
+          <ul class="activity-list">
+            <li>Leave by 7am — drive US-212 south from Red Lodge up toward Beartooth Pass (10,947 ft)</li>
+            <li>Stop at every overlook: Rock Creek Vista, Gardner Lake, Frozen Lake, Beartooth Lake</li>
+            <li>Hike at the top — the <a href="https://www.alltrails.com/us/montana/red-lodge" target="_blank" rel="noopener">Beartooth Plateau</a> has countless short alpine walks right off the highway. No trails required — you're above treeline and can simply walk across open tundra</li>
+            <li>Continue to Cooke City for lunch (stock up — it's a tiny outpost town with one gas station)</li>
+            <li>Return via the same highway as the sun drops behind the peaks — the evening light is extraordinary</li>
+            <li>Check Beartooth Highway road status before departing: <a href="https://www.nps.gov/yell/planyourvisit/parkroads.htm" target="_blank" rel="noopener">NPS Yellowstone Road Conditions →</a></li>
+          </ul>
+          <p style="font-size:0.85rem; color:#7a6e60; margin-top:10px; margin-bottom:0;">⚠️ The highway typically opens late May and closes mid-October. Afternoon thunderstorms are common above 9,000 ft — start early and be off exposed ridges by noon.</p>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-num">
+          <span class="dn-label">Day</span>
+          <span class="dn-num">3</span>
+          <span class="dn-title">Basin Lakes</span>
+        </div>
+        <div class="day-content">
+          <h3>Basin Creek Lakes Trail — Waterfalls + Two Alpine Lakes</h3>
+          <ul class="activity-list">
+            <li>Start by 7:30am at the Basin Lakes Trailhead (West Fork Road)</li>
+            <li>7.3 miles out-and-back, 2,070 ft elevation gain — moderate effort with big payoff: two crystal lakes, cascading falls, wildflower meadows</li>
+            <li>Full AllTrails guide: <a href="https://www.alltrails.com/trail/us/montana/basin-creek-lakes-trail--2" target="_blank" rel="noopener">Basin Creek Lakes Trail →</a> (4.7 stars, 800+ reviews)</li>
+            <li>Afternoon: shower, grab coffee at <strong>Coffee Factory Roasters</strong> downtown, walk the historic district</li>
+            <li>Evening: <a href="https://redlodge.com/montana-dining.asp" target="_blank" rel="noopener">Bogart's</a> for margaritas + their famous Surfing Pig pizza, or Black Canyon Bistro for a proper farm-to-table dinner</li>
+          </ul>
+          <p style="font-size:0.85rem; color:#7a6e60; margin-top:10px; margin-bottom:0;">🐻 Bear sign is regularly reported on this trail. Carry bear spray in your hand, not your pack.</p>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-num">
+          <span class="dn-label">Day</span>
+          <span class="dn-num">4</span>
+          <span class="dn-title">Glacier Lake</span>
+        </div>
+        <div class="day-content">
+          <h3>Glacier Lake — The #1 Rated Hike Near Red Lodge</h3>
+          <ul class="activity-list">
+            <li>4.4 miles out-and-back, 1,482 ft gain — rated "Hard" but short. Steep, rocky, worth every step</li>
+            <li>Payoff: a crystal-blue alpine lake at 9,700 ft, surrounded by talus fields and wildflowers</li>
+            <li>Note: road to trailhead is rough dirt — 4WD recommended but not required in a standard sedan if you take it slow</li>
+            <li>AllTrails: <a href="https://www.alltrails.com/trail/us/montana/glacier-lake--2" target="_blank" rel="noopener">Glacier Lake Trail →</a> (4.8 stars, 580+ reviews — the highest-rated hike in the area)</li>
+            <li>Afternoon: Silver Run Loop for a relaxed cool-down walk — <a href="https://www.alltrails.com/trail/us/montana/silver-run-loop-trail" target="_blank" rel="noopener">5.4 miles, moderate →</a></li>
+            <li>Dinner: <strong>Grizzly Bar</strong> in Roscoe (20-min drive south) — legendary prime rib, classic western Montana. Worth the drive.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-num">
+          <span class="dn-label">Day</span>
+          <span class="dn-num">5</span>
+          <span class="dn-title">Fly Home</span>
+        </div>
+        <div class="day-content">
+          <h3>Morning Walk + Drive to Billings</h3>
+          <ul class="activity-list">
+            <li>Easy morning: Silver Run Inner Trail (2.4 miles, flat, beautiful) — <a href="https://www.alltrails.com/trail/us/montana/silver-run-inner-trail" target="_blank" rel="noopener">AllTrails →</a></li>
+            <li>Breakfast at <strong>Café Regis</strong> — voted best breakfast in Red Lodge three years running, open Tue–Sun 6am–2pm</li>
+            <li>Check out, drive north on US-212 to Billings (1 hr)</li>
+            <li>Return rental car at BIL, fly home to AUS</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ TRAILS ══ -->
+  <section>
+    <p class="section-label">Trail Reference</p>
+    <h2>All Hikes at a Glance</h2>
+    <p>Every trail below is permit-free. All links go directly to AllTrails for current conditions, maps, and photos.</p>
+
+    <table class="trail-table">
+      <thead>
+        <tr>
+          <th>Trail</th>
+          <th>Distance</th>
+          <th>Gain</th>
+          <th>Difficulty</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Glacier Lake</strong></td>
+          <td>4.4 mi OB</td>
+          <td>1,482 ft</td>
+          <td class="diff-hard">Hard</td>
+          <td><a href="https://www.alltrails.com/trail/us/montana/glacier-lake--2" target="_blank" rel="noopener">View →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Basin Creek Lakes</strong></td>
+          <td>7.3 mi OB</td>
+          <td>2,070 ft</td>
+          <td class="diff-mod">Moderate</td>
+          <td><a href="https://www.alltrails.com/trail/us/montana/basin-creek-lakes-trail--2" target="_blank" rel="noopener">View →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Silver Run Loop</strong></td>
+          <td>5.4 mi Loop</td>
+          <td>551 ft</td>
+          <td class="diff-mod">Moderate</td>
+          <td><a href="https://www.alltrails.com/trail/us/montana/silver-run-loop-trail" target="_blank" rel="noopener">View →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Silver Run Inner</strong></td>
+          <td>2.4 mi Loop</td>
+          <td>265 ft</td>
+          <td class="diff-easy">Easy</td>
+          <td><a href="https://www.alltrails.com/trail/us/montana/silver-run-inner-trail" target="_blank" rel="noopener">View →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Beartooth Plateau</strong> (off-highway)</td>
+          <td>Variable</td>
+          <td>Minimal</td>
+          <td class="diff-easy">Easy</td>
+          <td><a href="https://www.alltrails.com/us/montana/red-lodge" target="_blank" rel="noopener">Browse All →</a></td>
+        </tr>
+        <tr>
+          <td><strong>Mount Maurice</strong> (Rock Creek Resort)</td>
+          <td>~5 mi OB</td>
+          <td>~1,800 ft</td>
+          <td class="diff-mod">Moderate</td>
+          <td><a href="https://www.alltrails.com/us/montana/red-lodge" target="_blank" rel="noopener">Browse All →</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:0.85rem; color:#7a6e60;">Browse all 35+ trails near Red Lodge: <a href="https://www.alltrails.com/us/montana/red-lodge" target="_blank" rel="noopener">AllTrails Red Lodge →</a> &nbsp;|&nbsp; Trail notes and conditions: <a href="https://beartoothtrails.org/trails-westfork" target="_blank" rel="noopener">BeartoothTrails.org →</a></p>
+  </section>
+
+  <!-- ══ RESTAURANTS ══ -->
+  <section>
+    <p class="section-label">Where to Eat</p>
+    <h2>Red Lodge Dining</h2>
+    <p>Small town, surprisingly solid food scene. Montana beef is the obvious anchor, but there's a Sicilian restaurant, great pizza, strong breakfast, and decent craft beer. Everything is on or within two blocks of Broadway Avenue.</p>
+
+    <div class="resto-grid">
+      <div class="resto-card">
+        <div class="cat">Steakhouse · Dinner</div>
+        <h4>Carbon County Steakhouse</h4>
+        <p>The best steak in Red Lodge. Humanely raised, locally sourced Montana beef. Modern-western room. Reservation recommended. <a href="https://www.tripadvisor.com/Restaurants-g45325-Red_Lodge_Montana.html" target="_blank" rel="noopener">Find on TripAdvisor →</a></p>
+      </div>
+      <div class="resto-card">
+        <div class="cat">Sicilian Italian · Dinner</div>
+        <h4>Piccola Cucina at Ox Pasture</h4>
+        <p>Chef Philip Guardione's authentic Sicilian kitchen — one of the best Italian spots in the Rockies. Gets busy; go early. <a href="https://www.opentable.com/neighborhood/us/montana/red-lodge-restaurants" target="_blank" rel="noopener">OpenTable →</a></p>
+      </div>
+      <div class="resto-card">
+        <div class="cat">Mexican + Pizza · Lunch/Dinner</div>
+        <h4>Bogart's</h4>
+        <p>A Red Lodge institution. World-famous margaritas, great burritos, creative pizzas. Casual and fun. <a href="https://www.yelp.com/search?cflt=restaurants&find_loc=Red+Lodge,+MT+59068" target="_blank" rel="noopener">Yelp →</a></p>
+      </div>
+      <div class="resto-card">
+        <div class="cat">Fine Dining · Montana-Mediterranean</div>
+        <h4>Black Canyon Bistro</h4>
+        <p>Scratch kitchen, gluten-free friendly, seasonal menu. The best patio in town. Locals' favorite for a quieter upscale dinner.</p>
+      </div>
+      <div class="resto-card">
+        <div class="cat">Breakfast · Community Diner</div>
+        <h4>Café Regis</h4>
+        <p>Voted best breakfast in Red Lodge three years running. Open Tue–Sun, 6am–2pm. Two blocks west of Broadway. Cozy and honest.</p>
+      </div>
+      <div class="resto-card">
+        <div class="cat">Steakhouse · Scenic Drive (20 min)</div>
+        <h4>Grizzly Bar — Roscoe, MT</h4>
+        <p>Legendary prime rib in a classic western setting along the Stillwater River. Drive required but absolutely worth it. Cash only, call ahead.</p>
+      </div>
+      <div class="resto-card">
+        <div class="cat">On-site at Rock Creek Resort</div>
+        <h4>Wild Rose Restaurant</h4>
+        <p>Breakfast, lunch, dinner. Overlooks Rock Creek. Great elk ravioli and smash burgers. Convenient if you're staying at the resort. <a href="https://www.rockcreekresort.com/" target="_blank" rel="noopener">Rock Creek Resort →</a></p>
+      </div>
+      <div class="resto-card">
+        <div class="cat">Coffee + Light Bites</div>
+        <h4>Coffee Factory Roasters</h4>
+        <p>Fresh-roasted daily. Full espresso bar, sandwiches, smoothies. Free wifi. Great pre-hike stop. Drive-up kiosk available.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:20px; font-size:0.88rem; color:#7a6e60;">Full dining guide: <a href="https://redlodge.com/montana-dining.asp" target="_blank" rel="noopener">RedLodge.com dining directory →</a> &nbsp;|&nbsp; <a href="https://www.tripadvisor.com/Restaurants-g45325-Red_Lodge_Montana.html" target="_blank" rel="noopener">TripAdvisor restaurants →</a></p>
+  </section>
+
+  <!-- ══ COST BREAKDOWN ══ -->
+  <section>
+    <p class="section-label">Budget</p>
+    <h2>Full Cost Breakdown</h2>
+    <p>All estimates are for solo travel. Sharing a rental car or room cuts this significantly.</p>
+
+    <table class="cost-table">
+      <tbody>
+        <tr>
+          <td>✈️ Flights (AUS → BIL → AUS, round trip)</td>
+          <td><a href="https://www.kayak.com/flights/AUS/BIL" target="_blank" rel="noopener">$350–500</a></td>
+        </tr>
+        <tr>
+          <td>🚗 Car Rental — 5 days at BIL Airport</td>
+          <td><a href="https://www.kayak.com/Billings-Logan-Intl-Airport-Car-Rentals.BIL.cap.ksp" target="_blank" rel="noopener">$280–350</a></td>
+        </tr>
+        <tr>
+          <td>🏨 Lodging — 4 nights (Rock Creek Resort or Pollard)</td>
+          <td><a href="https://www.rockcreekresort.com/" target="_blank" rel="noopener">$600–720</a></td>
+        </tr>
+        <tr>
+          <td>🍽️ Food — 5 days (mix of restaurants + one grocery run)</td>
+          <td>~$250</td>
+        </tr>
+        <tr>
+          <td>⛽ Gas — Billings to Red Lodge + daily drives</td>
+          <td>~$80</td>
+        </tr>
+        <tr>
+          <td>🐻 Bear Spray (non-negotiable) + misc supplies</td>
+          <td>~$45</td>
+        </tr>
+        <tr class="total-row">
+          <td>Estimated Total</td>
+          <td>~$1,605–1,945</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══ TIPS ══ -->
+  <section>
+    <p class="section-label">Know Before You Go</p>
+    <h2>Essential Tips</h2>
+
+    <ul class="tips-list">
+      <li><strong>Bear spray is mandatory.</strong> Every trail near Red Lodge is in active grizzly and black bear country. Carry it in your hand, not your pack. REI or any local outfitter will have it: <a href="https://www.rei.com/c/bear-sprays" target="_blank" rel="noopener">REI bear spray →</a></li>
+      <li><strong>Check the Beartooth Highway status before you drive it.</strong> It typically opens late May but weather can close sections without notice. Current status: <a href="https://www.nps.gov/yell/planyourvisit/parkroads.htm" target="_blank" rel="noopener">NPS Yellowstone Road Conditions →</a></li>
+      <li><strong>Start hikes by 7–7:30am.</strong> Afternoon thunderstorms are common above treeline from June through August. Plan to be below 9,000 ft by 1pm at the latest.</li>
+      <li><strong>No permit required</strong> for any hiking in this area — but pack in, pack out. Leave No Trace in the Absaroka-Beartooth Wilderness: <a href="https://www.fs.usda.gov/cgnf" target="_blank" rel="noopener">Custer Gallatin National Forest →</a></li>
+      <li><strong>Cell service is patchy above the highway.</strong> Download AllTrails maps offline before you leave town. GPS works; data does not reliably.</li>
+      <li><strong>Red Lodge weather is unpredictable.</strong> Pack layers even in July — temperature swings of 30°F between morning and afternoon are common above 8,000 ft. Check forecasts: <a href="https://forecast.weather.gov/MapClick.php?CityName=Red+Lodge&state=MT&site=BYZ&textField1=45.1833&textField2=-109.2497" target="_blank" rel="noopener">NWS Red Lodge forecast →</a></li>
+      <li><strong>Book Rock Creek Resort direct for the best rate.</strong> They offer a 15% advance discount when booking 60+ days out: <a href="https://www.rockcreekresort.com/offers/" target="_blank" rel="noopener">Rock Creek Resort offers page →</a></li>
+    </ul>
+  </section>
+
+  <!-- ══ QUICK LINKS ══ -->
+  <section style="padding-bottom: 20px;">
+    <p class="section-label">Quick Reference</p>
+    <h2>All Links in One Place</h2>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:14px; margin-top:16px;">
+
+      <div class="card" style="padding:18px 20px; margin:0;">
+        <p class="section-label" style="margin-bottom:8px;">Flights</p>
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:0.88rem;">
+          <a href="https://www.kayak.com/flights/AUS/BIL" target="_blank" rel="noopener">KAYAK AUS→BIL</a>
+          <a href="https://www.google.com/travel/flights" target="_blank" rel="noopener">Google Flights</a>
+          <a href="https://www.expedia.com/lp/flights/aus/bil/austin-to-billings" target="_blank" rel="noopener">Expedia AUS→BIL</a>
+          <a href="https://www.delta.com/" target="_blank" rel="noopener">Delta Airlines</a>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px 20px; margin:0;">
+        <p class="section-label" style="margin-bottom:8px;">Car Rental</p>
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:0.88rem;">
+          <a href="https://www.kayak.com/Billings-Logan-Intl-Airport-Car-Rentals.BIL.cap.ksp" target="_blank" rel="noopener">KAYAK BIL Rentals</a>
+          <a href="https://www.enterprise.com/en/car-rental-locations/us/mt/billings-logan-international-airport-6301.html" target="_blank" rel="noopener">Enterprise BIL</a>
+          <a href="https://www.cheapflights.com/car-rentals/billings-logan-intl/" target="_blank" rel="noopener">Cheapflights Compare</a>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px 20px; margin:0;">
+        <p class="section-label" style="margin-bottom:8px;">Lodging</p>
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:0.88rem;">
+          <a href="https://www.rockcreekresort.com/" target="_blank" rel="noopener">Rock Creek Resort (direct)</a>
+          <a href="https://www.rockcreekresort.com/offers/" target="_blank" rel="noopener">Rock Creek Deals</a>
+          <a href="https://www.thepollardhotel.com/" target="_blank" rel="noopener">The Pollard Hotel (direct)</a>
+          <a href="https://www.redlodge.com/montana-lodging.asp" target="_blank" rel="noopener">All Red Lodge Lodging</a>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px 20px; margin:0;">
+        <p class="section-label" style="margin-bottom:8px;">Trails</p>
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:0.88rem;">
+          <a href="https://www.alltrails.com/trail/us/montana/glacier-lake--2" target="_blank" rel="noopener">Glacier Lake (AllTrails)</a>
+          <a href="https://www.alltrails.com/trail/us/montana/basin-creek-lakes-trail--2" target="_blank" rel="noopener">Basin Creek Lakes (AllTrails)</a>
+          <a href="https://www.alltrails.com/trail/us/montana/silver-run-loop-trail" target="_blank" rel="noopener">Silver Run Loop (AllTrails)</a>
+          <a href="https://www.alltrails.com/us/montana/red-lodge" target="_blank" rel="noopener">All Red Lodge Trails</a>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px 20px; margin:0;">
+        <p class="section-label" style="margin-bottom:8px;">Dining</p>
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:0.88rem;">
+          <a href="https://redlodge.com/montana-dining.asp" target="_blank" rel="noopener">Red Lodge Dining Guide</a>
+          <a href="https://www.tripadvisor.com/Restaurants-g45325-Red_Lodge_Montana.html" target="_blank" rel="noopener">TripAdvisor Restaurants</a>
+          <a href="https://www.opentable.com/neighborhood/us/montana/red-lodge-restaurants" target="_blank" rel="noopener">OpenTable Red Lodge</a>
+          <a href="https://www.yelp.com/search?cflt=restaurants&find_loc=Red+Lodge,+MT+59068" target="_blank" rel="noopener">Yelp Red Lodge</a>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px 20px; margin:0;">
+        <p class="section-label" style="margin-bottom:8px;">Road + Weather</p>
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:0.88rem;">
+          <a href="https://www.nps.gov/yell/planyourvisit/parkroads.htm" target="_blank" rel="noopener">NPS Beartooth Road Status</a>
+          <a href="https://forecast.weather.gov/MapClick.php?CityName=Red+Lodge&state=MT&site=BYZ&textField1=45.1833&textField2=-109.2497" target="_blank" rel="noopener">NWS Red Lodge Forecast</a>
+          <a href="https://www.redlodge.com/" target="_blank" rel="noopener">Red Lodge Visitor Info</a>
+          <a href="https://www.fs.usda.gov/cgnf" target="_blank" rel="noopener">Custer Gallatin NF</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- end .container -->
+
+<footer>
+  <p>Beartooth Highway Trip Guide · Built May 2026 · Prices subject to change · Always verify road conditions before travel</p>
+  <p style="margin-top:8px;"><a href="https://www.nps.gov/yell/planyourvisit/parkroads.htm" target="_blank" rel="noopener">NPS Road Status</a> &nbsp;·&nbsp; <a href="https://www.redlodge.com/" target="_blank" rel="noopener">RedLodge.com</a> &nbsp;·&nbsp; <a href="https://www.alltrails.com/us/montana/red-lodge" target="_blank" rel="noopener">AllTrails Red Lodge</a></p>
+</footer>
+
+</body>
+</html>
